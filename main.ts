@@ -68,7 +68,13 @@ function totalScore(c: Candidate): number {
 }
 
 function pickWinner(candidates: Candidate[]): Candidate {
-  const ranked = [...candidates].sort((a, b) => totalScore(b) - totalScore(a));
+  const ranked = [...candidates].sort((a, b) => {
+    const byScore = totalScore(b) - totalScore(a);
+    if (byScore !== 0) return byScore;
+    // Tie-break: the tighter line wins — the judge rewards every word
+    // earning its place, so a shorter excuse beats a longer equal one.
+    return [...a.text].length - [...b.text].length;
+  });
   return ranked[0];
 }
 
